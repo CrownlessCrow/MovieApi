@@ -203,7 +203,7 @@ jobs:
     env:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://127.0.0.1:5000
-      ConnectionStrings__DefaultConnection: "Server=127.0.0.1;Port=3306;Database=movie_api;User ID=root;Password=kurslosenord;"
+      ConnectionStrings__MovieDatabase: "Server=127.0.0.1;Port=3306;Database=movie_api;User ID=root;Password=kurslosenord;"
 
     steps:
       - name: Checkout repository

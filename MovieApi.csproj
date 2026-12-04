@@ -10,5 +10,11 @@
   <ItemGroup>
     <PackageReference Include="MySqlConnector" Version="3.0.0" />
   </ItemGroup>
-
+  <ItemGroup>
+    <Compile Remove="MovieApi.UnitTests/**" />
+    <Content Remove="MovieApi.UnitTests/**" />
+    <EmbeddedResource Remove="MovieApi.UnitTests/**" />
+    <None Remove="MovieApi.UnitTests/**" />
+  </ItemGroup>
 </Project>
+

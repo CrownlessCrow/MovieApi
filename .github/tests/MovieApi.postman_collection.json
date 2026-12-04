@@ -1,0 +1,169 @@
+{
+  "info": {
+    "_postman_id": "886442aa-e371-4639-b107-c94523b1d41b",
+    "name": "MovieApi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Get All Movies",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response is an array', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/api/movies",
+          "host": ["{{Base_URL}}"],
+          "path": ["api", "movies"]
+        }
+      }
+    },
+    {
+      "name": "02 - Create Movie",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+"exec": [
+              "pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+              "const createdMovie = pm.response.json();",
+              "pm.collectionVariables.set('movieId', createdMovie.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Inception\", \"director\": \"Christopher Nolan\", \"releaseYear\": 2010}"
+        },
+        "url": {
+          "raw": "{{Base_URL}}/api/movies",
+          "host": ["{{Base_URL}}"],
+          "path": ["api", "movies"]
+        }
+      }
+    },
+    {
+      "name": "03 - Get Created Movie",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Correct movie returned', function () { pm.expect(pm.response.json().title).to.eql('Inception'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/api/movies/{{movieId}}",
+          "host": ["{{Base_URL}}"],
+          "path": ["api", "movies", "{{movieId}}"]
+        }
+      }
+    },
+    {
+      "name": "04 - Update Created Movie",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Inception (Updated)\", \"director\": \"Christopher Nolan\", \"releaseYear\": 2010}"
+        },
+        "url": {
+          "raw": "{{Base_URL}}/api/movies/{{movieId}}",
+          "host": ["{{Base_URL}}"],
+          "path": ["api", "movies", "{{movieId}}"]
+        }
+      }
+    },
+    {
+      "name": "05 - Delete Created Movie",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 204', function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/api/movies/{{movieId}}",
+          "host": ["{{Base_URL}}"],
+          "path": ["api", "movies", "{{movieId}}"]
+        }
+      }
+    },
+    {
+      "name": "06 - Verify Movie Deleted",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Deleted movie returns 404', function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/api/movies/{{movieId}}",
+          "host": ["{{Base_URL}}"],
+          "path": ["api", "movies", "{{movieId}}"]
+        }
+      }
+    }
+  ]
+}

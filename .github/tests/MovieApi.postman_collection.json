@@ -36,10 +36,10 @@
           "listen": "test",
           "script": {
             "type": "text/javascript",
-            "exec": [
+"exec": [
               "pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
-              "const data = pm.response.json();",
-              "pm.environment.set('movieId', data.id);"
+              "const createdMovie = pm.response.json();",
+              "pm.collectionVariables.set('movieId', createdMovie.id);"
             ]
           }
         }
